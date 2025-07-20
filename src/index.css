@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --header-color: #151927;
+    --header-hover-scale: 1.05;
+    --nav-bg-color: rgba(211, 212, 215, 0.536);
+    --nav-text-color: #363946;
+    --nav-text-hover-color: #5a5c68;
+    --icon-color: #363946;
+    --icon-hover-color: #151927;
+    --error-color: #e74c3c;
+}

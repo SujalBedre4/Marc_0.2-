@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+:root {
+    --header-color: #151927;
+    --header-hover-scale: 1.05;
+    --nav-bg-color: rgba(211, 212, 215, 0.536);
+    --nav-text-color: #363946;
+    --nav-text-hover-color: #5a5c68;
+    --icon-color: #363946;
+    --icon-hover-color: #151927;
+}
+
+.header {
+    color: var(--header-color);
+    transition: transform 0.3s ease;
+}
+
+.nav-just {
+    margin-top: 0.4rem;
+    background-color: var(--nav-bg-color);
+}
+
+.header:hover {
+    transform: scale(var(--header-hover-scale));
+}
+
+.nav-ul {
+    color: var(--nav-text-color);
+}
+
+.nav-ul:hover {
+    color: var(--nav-text-hover-color);
+}
+
+/* For the Icons */
+.button-icon {
+    color: var(--icon-color);
+}
+
+.button-icon:hover {
+    color: var(--icon-hover-color);
+    cursor: pointer;
+}
+
+
+.justP:hover{
+    color:var(--nav-text-hover-color);
+}
