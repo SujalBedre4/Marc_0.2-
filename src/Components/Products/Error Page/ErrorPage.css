@@ -1,0 +1,218 @@
+:root {
+    --header-color: #151927;
+    --header-hover-scale: 1.05;
+    --nav-bg-color: rgba(211, 212, 215, 0.536);
+    --nav-text-color: #363946;
+    --nav-text-hover-color: #5a5c68;
+    --icon-color: #363946;
+    --icon-hover-color: #151927;
+    --error-color: #e74c3c;
+}
+
+/* Main container styles */
+.error-page-container {
+    /* Tailwind: min-h-screen bg-gradient-to-br from-slate-50 to-gray-100 flex items-center justify-center px-4 */
+}
+
+/* Header logo container with hover scale effect */
+.logo-container {
+    background-color: #fff;
+    transition: transform 0.3s ease;
+}
+
+.logo-container:hover {
+    transform: scale(var(--header-hover-scale));
+}
+
+/* Main heading styles */
+.main-heading {
+    color: #1f2937;
+}
+
+/* Sub heading styles */
+.sub-heading {
+    color: #374151;
+}
+
+/* Error message container */
+.error-message-container {
+    background-color: #fff;
+    border-left-color: #3b82f6;
+}
+
+/* Error title */
+.error-title {
+    color: #1f2937;
+}
+
+/* Error description text */
+.error-description,
+.error-subdescription {
+    color: #4b5563;
+}
+
+/* Primary button styles */
+.btn-primary {
+    background-color: var(--nav-text-color);
+    color: white;
+    transition: all 0.3s ease, transform 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--nav-text-hover-color);
+    transform: scale(1.05);
+}
+
+.btn-primary:focus {
+    outline: 2px solid var(--header-color);
+    outline-offset: 2px;
+}
+
+/* Secondary button styles */
+.btn-secondary {
+    color: var(--nav-text-color);
+    border: 2px solid var(--nav-text-color);
+    background-color: transparent;
+    transition: all 0.3s ease, transform 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--nav-bg-color);
+    color: var(--nav-text-hover-color);
+    transform: scale(1.05);
+}
+
+/* Icon styles */
+.icon-primary {
+    color: #375574;
+}
+
+.icon-error {
+    color: #ef4444;
+}
+
+.icon-header {
+    color: #4b5563;
+}
+
+/* Background decorative elements */
+.bg-decoration {
+    opacity: 0.05;
+}
+
+.bg-decoration-item-1,
+.bg-decoration-item-2 {
+    opacity: 0.1;
+    color: var(--header-color);
+}
+
+/* Animation keyframes */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes tailorPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.02);
+    }
+}
+
+@keyframes scissorsBounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-8px);
+    }
+
+    60% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Custom animation classes */
+.animate-tailor-pulse {
+    animation: pulse 4s infinite;
+}
+
+.animate-scissors-bounce {
+    animation: bounce 4s infinite;
+}
+
+/* Responsive design helpers */
+@media (max-width: 640px) {
+    .btn-full-width {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .responsive-flex {
+        flex-direction: column;
+    }
+}
+
+/* Focus states for accessibility */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.contact-btn:focus-visible {
+    outline: 2px solid var(--header-color);
+    outline-offset: 2px;
+}
+
+/* Loading state for buttons */
+.btn-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

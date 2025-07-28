@@ -153,7 +153,6 @@ const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
               to="/custom"
               className={({ isActive }) =>
                 ` px-3 py-2 text-gray-700 hover:text-blue-600 flex items-center ${
-                
                   isActive ? "text-blue-600 font-bold" : ""
                 }`
               }

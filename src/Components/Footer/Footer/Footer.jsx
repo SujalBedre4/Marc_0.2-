@@ -9,7 +9,7 @@ import Copyright from "./Copyright";
 
 const Footer = () => {
   return (
-    <footer className="max-w-screen text-white py-8 footer-custom-bg">
+    <footer className="max-w-screen text-white py-8 footer-custom-bg ">
       <div className="custom-container container mx-auto px-4">
         <div className="flex flex-wrap justify-around">
           {/* About Us Section */}

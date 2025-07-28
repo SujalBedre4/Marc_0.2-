@@ -9,6 +9,7 @@
     --error-color: #e74c3c;
 }
 
+
 .footer-custom-bg {
     background-color: var(--header-color);
     border-top-left-radius: 2rem;

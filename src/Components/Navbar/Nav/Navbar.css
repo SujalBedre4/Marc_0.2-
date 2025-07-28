@@ -3,7 +3,7 @@
 :root {
     --header-color: #151927;
     --header-hover-scale: 1.05;
-    --nav-bg-color: rgba(211, 212, 215, 0.536);
+    --nav-bg-color: rgba(211, 212, 215, 0.767);
     --nav-text-color: #363946;
     --nav-text-hover-color: #5a5c68;
     --icon-color: #363946;
@@ -18,6 +18,9 @@
 .nav-just {
     margin-top: 0.4rem;
     background-color: var(--nav-bg-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .header:hover {

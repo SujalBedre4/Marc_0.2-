@@ -24,3 +24,11 @@
   --icon-hover-color: #151927;
   --error-color: #e74c3c;
 }
+
+
+.footer-just {
+  /* background-color: var(--nav-bg-color); */
+  position: sticky;
+  bottom: 0;
+  z-index: 1000;
+}
