@@ -1,22 +1,63 @@
-const LoginForm = () => (
+import React from "react";
+import { User, Mail, Lock, Eye, EyeOff } from "lucide-react";
+
+const SuccessMessage = ({ message }) => (
+  <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm animate-pulse">
+    {message}
+  </div>
+);
+
+const SignupForm = ({
+  formData,
+  errors,
+  isLoading,
+  showPassword,
+  successMessage,
+  handleInputChange,
+  handleSubmit,
+  handleGoogleLogin,
+  setShowPassword,
+  switchPage,
+}) => (
   <div className="w-full max-w-md mx-auto">
     <div className="bg-white rounded-2xl shadow-2xl p-8 border border-gray-200">
       <div className="text-center mb-8">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-[#151927] to-[#363946] mb-4">
           <User className="w-8 h-8 text-white" />
         </div>
-        <h2 className="text-2xl font-bold text-[#151927] mb-2">Welcome Back</h2>
-        <p className="text-[#363946]">Sign in to your account</p>
+        <h2 className="text-2xl font-bold text-[#151927] mb-1">
+          Create Account
+        </h2>
+        <p className="text-[#363946]">Join us today</p>
       </div>
-      {errors.general && (
-        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-[#e74c3c] text-sm">
-          {errors.general}
-        </div>
+      {successMessage && (
+        <SuccessMessage message="Account created successfully! Redirecting to login..." />
       )}
       <div className="space-y-6">
         <div>
           <label className="block text-sm font-medium text-[#363946] mb-2">
-            Email Address
+            Full Name *
+          </label>
+          <div className="relative">
+            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#363946] w-5 h-5" />
+            <input
+              type="text"
+              name="fullName"
+              value={formData.fullName}
+              onChange={handleInputChange}
+              className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-[#151927] focus:border-transparent transition-all ${
+                errors.fullName ? "border-[#e74c3c]" : "border-gray-300"
+              }`}
+              placeholder="Enter your full name"
+            />
+          </div>
+          {errors.fullName && (
+            <p className="text-[#e74c3c] text-sm mt-1">{errors.fullName}</p>
+          )}
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-[#363946] mb-2">
+            Email Address *
           </label>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#363946] w-5 h-5" />
@@ -37,7 +78,7 @@ const LoginForm = () => (
         </div>
         <div>
           <label className="block text-sm font-medium text-[#363946] mb-2">
-            Password
+            Password *
           </label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#363946] w-5 h-5" />
@@ -49,7 +90,7 @@ const LoginForm = () => (
               className={`w-full pl-10 pr-12 py-3 border rounded-lg focus:ring-2 focus:ring-[#151927] focus:border-transparent transition-all ${
                 errors.password ? "border-[#e74c3c]" : "border-gray-300"
               }`}
-              placeholder="Enter your password"
+              placeholder="Create a password"
             />
             <button
               type="button"
@@ -67,24 +108,51 @@ const LoginForm = () => (
             <p className="text-[#e74c3c] text-sm mt-1">{errors.password}</p>
           )}
         </div>
-        <div className="flex items-center justify-between">
-          <label className="flex items-center">
-            <input
-              type="checkbox"
-              className="rounded border-gray-300 text-[#151927] shadow-sm focus:ring-[#151927]"
-            />
-            <span className="ml-2 text-sm text-[#363946]">Remember me</span>
+        <div>
+          <label className="block text-sm font-medium text-[#363946] mb-2">
+            Confirm Password *
           </label>
-          <a href="#" className="text-sm text-[#151927] hover:text-[#5a5c68]">
-            Forgot password?
-          </a>
+          <div className="relative">
+            <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#363946] w-5 h-5" />
+            <input
+              type={showPassword ? "text" : "password"}
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleInputChange}
+              className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-[#151927] focus:border-transparent transition-all ${
+                errors.confirmPassword ? "border-[#e74c3c]" : "border-gray-300"
+              }`}
+              placeholder="Confirm your password"
+            />
+          </div>
+          {errors.confirmPassword && (
+            <p className="text-[#e74c3c] text-sm mt-1">
+              {errors.confirmPassword}
+            </p>
+          )}
+        </div>
+        <div className="flex items-center">
+          <input
+            type="checkbox"
+            className="rounded border-gray-300 text-[#151927] shadow-sm focus:ring-[#151927]"
+          />
+          <span className="ml-2 text-sm text-[#363946]">
+            I agree to the{" "}
+            <a href="#" className="text-[#151927] hover:text-[#5a5c68]">
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a href="#" className="text-[#151927] hover:text-[#5a5c68]">
+              Privacy Policy
+            </a>
+          </span>
         </div>
         <button
-          onClick={handleLogin}
+          onClick={handleSubmit}
           disabled={isLoading}
           className="w-full bg-[#151927] text-white py-3 px-4 rounded-lg font-medium hover:bg-[#363946] focus:outline-none focus:ring-2 focus:ring-[#151927] focus:ring-offset-2 transform hover:scale-[1.05] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {isLoading ? "Signing in..." : "Sign In"}
+          {isLoading ? "Creating Account..." : "Create Account"}
         </button>
       </div>
       <div className="mt-6">
@@ -99,6 +167,7 @@ const LoginForm = () => (
           </div>
         </div>
         <button
+          type="button"
           onClick={handleGoogleLogin}
           disabled={isLoading}
           className="w-full mt-4 bg-white border border-gray-300 text-[#363946] py-3 px-4 rounded-lg font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#151927] focus:ring-offset-2 transform hover:scale-[1.05] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
@@ -125,16 +194,17 @@ const LoginForm = () => (
         </button>
       </div>
       <p className="mt-8 text-center text-sm text-[#363946]">
-        Don't have an account?{" "}
+        Already have an account?{" "}
         <button
-          onClick={() => setCurrentPage("signup")}
+          type="button"
+          onClick={() => switchPage("login")}
           className="text-[#151927] hover:text-[#5a5c68] font-medium"
         >
-          Sign up
+          Sign in
         </button>
       </p>
     </div>
   </div>
 );
 
-export default LoginForm;
+export default SignupForm;

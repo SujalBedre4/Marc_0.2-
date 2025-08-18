@@ -22,7 +22,6 @@ const CardsData = [
       },
       {
         src: `${Image}`,
-        src: `${Image}`,
         alt: "Premium Shirts - Detail View",
       },
     ],

@@ -13,6 +13,7 @@ export default defineConfig({
       "4df0c679b62e.ngrok-free.app",
       "22dbb108e7e8.ngrok-free.app",
       "cd00edd0c31b.ngrok-free.app",
+      "5c892039c71f.ngrok-free.app",
     ],
   },
 });
