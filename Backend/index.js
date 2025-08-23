@@ -1,11 +1,11 @@
 import express from "express";
 import cors from "cors";
 import bodyParser from "body-parser";
-import connectDB from "./DB/MongoDBConnect.js";
-import userSchema from "./DB/UserSchema.js";
+import connectDB from "./DB/MongoDB.js";
+import authAPI from "./Routes/authAPI.js";
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 // Connect to MongoDB
 connectDB();
@@ -20,6 +20,12 @@ app.use(urlencoded({ extended: true }));
 
 app.get("/", async (req, res) => {
   res.send("Welcome to the backend server!");
+});
+
+app.use("/api/auth", authAPI);
+
+app.get("/test", (req, res) => {
+  res.send("Server is working!");
 });
 
 app.listen(PORT, () => {

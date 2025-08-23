@@ -10,7 +10,7 @@ import Footer from "./Components/Footer/Footer/Footer";
 import Products from "./Components/Products/Cards/Cards";
 import ContactUs from "./Components/Footer/Contact/ContactUs";
 import ErrorPage from "./Components/Products/Error Page/ErrorPage";
-import LoginPage from "./Components/Navbar/Login/LoginHandling/LoginPageHandle";
+import LoginSignupSystem from "./Components/Navbar/Login/SecondLogin/LoginPageHandle";
 import "./App.css";
 
 const router = createBrowserRouter([
@@ -21,7 +21,7 @@ const router = createBrowserRouter([
         <div className="flex flex-col min-h-screen">
           <Navbar />
           <div className="flex-grow">
-            {/* flex-grow is the property of the putting the Footer at the end of the page */}
+            {/* flex-grow is the property of putting the Footer at the end of the page */}
             <Products />
             <ContactUs />
           </div>
@@ -36,7 +36,20 @@ const router = createBrowserRouter([
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <div className="flex-grow mt-0 mb-2">
-          <LoginPage />
+          <LoginSignupSystem />
+          <ContactUs />
+        </div>
+        <Footer />
+      </div>
+    ),
+  },
+  {
+    path: "/signup",
+    element: (
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <div className="flex-grow mt-0 mb-2">
+          <LoginSignupSystem />
           <ContactUs />
         </div>
         <Footer />

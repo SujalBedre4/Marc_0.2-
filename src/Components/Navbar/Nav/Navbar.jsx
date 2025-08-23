@@ -18,13 +18,23 @@ import LoginButton from "../Login/LoginButton";
 const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 650);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userName, setUserName] = useState("");
 
   useEffect(() => {
     const handleResize = () => {
       setIsSmallScreen(window.innerWidth <= 650);
     };
-
     window.addEventListener("resize", handleResize);
+
+    // Check localStorage for user data on component mount
+    const user = localStorage.getItem("user");
+    if (user) {
+      const { firstName } = JSON.parse(user);
+      setIsLoggedIn(true);
+      setUserName(firstName);
+    }
+
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
@@ -103,7 +113,12 @@ const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
                 <Ruler size={20} className="hide-at-650 button-icon" />
               )}
             </button>
-            <LoginButton />
+            <LoginButton
+              isLoggedIn={isLoggedIn}
+              userName={userName}
+              setIsLoggedIn={setIsLoggedIn}
+              setUserName={setUserName}
+            />
             <button
               onClick={onCartClick}
               className="relative p-2 button-icon transition-colors"
