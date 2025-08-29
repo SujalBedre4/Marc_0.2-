@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./Cards.css";
-import products from "./CardsData";
+import { useDispatch, useSelector } from "react-redux";
+import { listProduct } from "../../../Store/Reducer/Products/ProductAction";
 
 const ProductCard = ({ product }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -11,7 +12,7 @@ const ProductCard = ({ product }) => {
   const intervalRef = useRef(null);
 
   useEffect(() => {
-    if (isHovering) {
+    if (isHovering && product.images && product.images.length > 0) {
       intervalRef.current = setInterval(() => {
         setCurrentSlide((prev) => (prev + 1) % product.images.length);
       }, 5000);
@@ -25,7 +26,7 @@ const ProductCard = ({ product }) => {
         clearInterval(intervalRef.current);
       }
     };
-  }, [isHovering, product.images.length]);
+  }, [isHovering, product.images]);
 
   const handleMouseEnter = () => setIsHovering(true);
   const handleMouseLeave = () => setIsHovering(false);
@@ -35,7 +36,15 @@ const ProductCard = ({ product }) => {
   };
 
   const handleCustomize = () => {
-    alert(`Customizing ${product.title}!`);
+    toast.info(`Customizing ${product.title}!`, {
+      position: "top-right",
+      autoClose: 3000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+    });
   };
 
   const handleAddToCart = () => {
@@ -77,18 +86,19 @@ const ProductCard = ({ product }) => {
       >
         {/* Image Slider */}
         <div className="image-slider">
-          {product.images.map((image, index) => (
-            <div
-              key={index}
-              className={`slide ${index === currentSlide ? "active" : ""}`}
-            >
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          ))}
+          {product.images &&
+            product.images.map((image, index) => (
+              <div
+                key={index}
+                className={`slide ${index === currentSlide ? "active" : ""}`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
         </div>
         {/* Customize Button */}
         <button onClick={handleCustomize} className="customize-btn">
@@ -96,13 +106,16 @@ const ProductCard = ({ product }) => {
         </button>
         {/* Slide Indicators */}
         <div className="slide-indicators">
-          {product.images.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`indicator ${index === currentSlide ? "active" : ""}`}
-            />
-          ))}
+          {product.images &&
+            product.images.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`indicator ${
+                  index === currentSlide ? "active" : ""
+                }`}
+              />
+            ))}
         </div>
       </div>
       {/* Card Content */}
@@ -126,7 +139,23 @@ const ProductCard = ({ product }) => {
   );
 };
 
+
 const ProductCardGrid = () => {
+  const dispatch = useDispatch();
+  const {
+    loading,
+    products = [],
+    error,
+  } = useSelector((state) => state.productList);
+  // console.log("Redux State:", { loading, products, error });
+  useEffect(() => {
+    dispatch(listProduct());
+  }, [dispatch]);
+
+  if (loading) return <div className="fullWidth">Loading products...</div>;
+  if (error) return <div className="fullWidth">Error: {error}</div>;
+
+  
   return (
     <div className="fullWidth">
       <div className="main-container">
@@ -135,6 +164,7 @@ const ProductCardGrid = () => {
           <div className="header-section">
             <h1 className="main-title">Featured Products</h1>
             <p className="main-subtitle">Discover our premium collection</p>
+            {/* {console.log(products)} */}
           </div>
           {/* Grid Container */}
           <div className="cards-wrapper">
