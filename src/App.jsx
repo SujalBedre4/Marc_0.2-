@@ -9,8 +9,9 @@ import Footer from "./Components/Footer/Footer/Footer";
 // import Contact from "./Components/Contact/Contact"; // Example component for the contact page
 import Products from "./Components/Products/Cards/Cards";
 import ContactUs from "./Components/Footer/Contact/ContactUs";
-import ErrorPage from "./Components/Products/Error Page/ErrorPage";
+import ErrorPage from "./Components/Shared/Error Page/ErrorPage";
 import LoginSignupSystem from "./Components/Navbar/Login/SecondLogin/LoginPageHandle";
+import ProductDetails from "./Components/Products/SingleProductFetch/ProductDetails";
 import "./App.css";
 
 const router = createBrowserRouter([
@@ -37,6 +38,19 @@ const router = createBrowserRouter([
         <Navbar />
         <div className="flex-grow mt-0 mb-2">
           <LoginSignupSystem />
+          <ContactUs />
+        </div>
+        <Footer />
+      </div>
+    ),
+  },
+  {
+    path: "/products/:id",
+    element: (
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <div className="flex-grow mt-0 mb-2">
+          <ProductDetails />
           <ContactUs />
         </div>
         <Footer />

@@ -8,6 +8,28 @@ const LoginButton = ({ isLoggedIn, userName, setIsLoggedIn, setUserName }) => {
   const dropdownRef = useRef(null);
   const navigate = useNavigate();
 
+  // Compute display first name (proper-cased) from props or localStorage
+  const getDisplayFirstName = () => {
+    // Prefer prop from parent (Navbar) when available
+    let first = userName || "";
+    if (!first) {
+      try {
+        const raw = localStorage.getItem("user");
+        if (raw) {
+          const u = JSON.parse(raw);
+          first = u?.firstName || (u?.name ? String(u.name).split(/\s+/)[0] : "");
+        }
+      } catch (e) {
+        // ignore JSON parse errors
+      }
+    }
+    const properCase = (s) =>
+      s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : "";
+    return properCase(first);
+  };
+
+  const displayFirstName = getDisplayFirstName();
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -42,7 +64,7 @@ const LoginButton = ({ isLoggedIn, userName, setIsLoggedIn, setUserName }) => {
         <User size={20} />
         {isLoggedIn ? (
           <span className="text-sm font-medium hidden md:inline">
-            {userName}
+            {displayFirstName}
           </span>
         ) : (
           <span className="text-sm font-medium hidden md:inline">Login</span>

@@ -4,6 +4,8 @@ import "react-toastify/dist/ReactToastify.css";
 import "./Cards.css";
 import { useDispatch, useSelector } from "react-redux";
 import { listProduct } from "../../../Store/Reducer/Products/ProductAction";
+import Loader from "../../Shared/Loader";
+import Message from "../../Shared/Alert"; // Assuming you have a Message component for errors
 
 const ProductCard = ({ product }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -30,10 +32,7 @@ const ProductCard = ({ product }) => {
 
   const handleMouseEnter = () => setIsHovering(true);
   const handleMouseLeave = () => setIsHovering(false);
-
-  const goToSlide = (index) => {
-    setCurrentSlide(index);
-  };
+  const goToSlide = (index) => setCurrentSlide(index);
 
   const handleCustomize = () => {
     toast.info(`Customizing ${product.title}!`, {
@@ -139,7 +138,6 @@ const ProductCard = ({ product }) => {
   );
 };
 
-
 const ProductCardGrid = () => {
   const dispatch = useDispatch();
   const {
@@ -147,15 +145,25 @@ const ProductCardGrid = () => {
     products = [],
     error,
   } = useSelector((state) => state.productList);
-  // console.log("Redux State:", { loading, products, error });
+
   useEffect(() => {
     dispatch(listProduct());
   }, [dispatch]);
 
-  if (loading) return <div className="fullWidth">Loading products...</div>;
-  if (error) return <div className="fullWidth">Error: {error}</div>;
+  if (loading)
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <Loader />
+      </div>
+    );
 
-  
+  if (error)
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <Message variant="danger">{error}</Message>
+      </div>
+    );
+
   return (
     <div className="fullWidth">
       <div className="main-container">
@@ -164,10 +172,9 @@ const ProductCardGrid = () => {
           <div className="header-section">
             <h1 className="main-title">Featured Products</h1>
             <p className="main-subtitle">Discover our premium collection</p>
-            {/* {console.log(products)} */}
           </div>
           {/* Grid Container */}
-          <div className="cards-wrapper">
+          <div className="cards-wrapper grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-center px-4">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
