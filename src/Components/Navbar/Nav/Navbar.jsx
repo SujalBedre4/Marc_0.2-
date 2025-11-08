@@ -14,6 +14,7 @@ import { NavLink } from "react-router-dom";
 import "./Navbar.css";
 import SearchButton from "../SearchBar/SearchBar";
 import LoginButton from "../Login/LoginButton";
+import { getCurrentUser } from "../Login/Authentication/UserUtility";
 
 const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,15 +28,42 @@ const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
     };
     window.addEventListener("resize", handleResize);
 
-    // Check localStorage for user data on component mount
-    const user = localStorage.getItem("user");
-    if (user) {
-      const { firstName } = JSON.parse(user);
-      setIsLoggedIn(true);
-      setUserName(firstName);
-    }
+    // Check user authentication status on component mount
+    const checkUser = () => {
+      const user = getCurrentUser();
+      if (user) {
+        setIsLoggedIn(true);
+        setUserName(user.firstName);
+      } else {
+        setIsLoggedIn(false);
+        setUserName("");
+      }
+    };
 
-    return () => window.removeEventListener("resize", handleResize);
+    checkUser();
+
+    // Listen for login/logout events
+    const handleLoginEvent = () => {
+      const user = getCurrentUser();
+      if (user) {
+        setIsLoggedIn(true);
+        setUserName(user.firstName);
+      }
+    };
+
+    const handleLogoutEvent = () => {
+      setIsLoggedIn(false);
+      setUserName("");
+    };
+
+    window.addEventListener("userLogin", handleLoginEvent);
+    window.addEventListener("userLogout", handleLogoutEvent);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("userLogin", handleLoginEvent);
+      window.removeEventListener("userLogout", handleLogoutEvent);
+    };
   }, []);
 
   return (
@@ -106,7 +134,7 @@ const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
                 <SearchButton className="flex gap-1 hide-at-650" />
               )}
             </button>
-            <button>
+            <button onClick={onMeasurementsClick}>
               {isSmallScreen ? (
                 <SearchButton className="flex gap-1 show-at-650" />
               ) : (
@@ -143,12 +171,13 @@ const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
         <div className="md:hidden bg-white border-t rounded-2xl mt-2">
           <div className="px-2 pt-2 pb-3 space-y-1">
             <NavLink
-              to="/home"
+              to="/"
               className={({ isActive }) =>
                 `px-3 py-2 text-gray-700 hover:text-blue-600 flex items-center ${
                   isActive ? "text-blue-600 font-bold" : ""
                 }`
               }
+              onClick={() => setIsMenuOpen(false)}
             >
               <House className="mr-1" size={16} />
               Home
@@ -156,10 +185,11 @@ const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
             <NavLink
               to="/products"
               className={({ isActive }) =>
-                ` px-3 py-2 text-gray-700 hover:text-blue-600 flex items-center ${
+                `px-3 py-2 text-gray-700 hover:text-blue-600 flex items-center ${
                   isActive ? "text-blue-600 font-bold" : ""
                 }`
               }
+              onClick={() => setIsMenuOpen(false)}
             >
               <Package className="mr-1" size={16} />
               Products
@@ -167,10 +197,11 @@ const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
             <NavLink
               to="/custom"
               className={({ isActive }) =>
-                ` px-3 py-2 text-gray-700 hover:text-blue-600 flex items-center ${
+                `px-3 py-2 text-gray-700 hover:text-blue-600 flex items-center ${
                   isActive ? "text-blue-600 font-bold" : ""
                 }`
               }
+              onClick={() => setIsMenuOpen(false)}
             >
               <Ruler className="mr-1" size={16} />
               Custom Fit
@@ -182,6 +213,7 @@ const Navbar = ({ cartCount, onCartClick, onMeasurementsClick }) => {
                   isActive ? "text-blue-600 font-bold" : ""
                 }`
               }
+              onClick={() => setIsMenuOpen(false)}
             >
               <Info className="mr-1" size={16} />
               About Us

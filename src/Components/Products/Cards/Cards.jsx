@@ -5,7 +5,7 @@ import "./Cards.css";
 import { useDispatch, useSelector } from "react-redux";
 import { listProduct } from "../../../Store/Reducer/Products/ProductAction";
 import Loader from "../../Shared/Loader";
-import Message from "../../Shared/Alert"; // Assuming you have a Message component for errors
+import Message from "../../Shared/Alert"; 
 
 const ProductCard = ({ product }) => {
   const [currentSlide, setCurrentSlide] = useState(0);

@@ -7,6 +7,7 @@ import {
   Zap,
   ChevronLeft,
   ChevronRight,
+  Scissors,
 } from "lucide-react";
 import products from "./Hamp/productData";
 import reviews from "./Hamp/reviewData";
@@ -21,14 +22,18 @@ const ProductPage = () => {
 
   // Add safety checks
   if (!products || products.length === 0) {
-    return <div className="max-w-7xl mx-auto p-6 bg-white">Loading products...</div>;
+    return (
+      <div className="max-w-7xl mx-auto p-6 bg-white">Loading products...</div>
+    );
   }
 
   const currentProduct = products[selectedProduct];
 
   // Add safety check for currentProduct
   if (!currentProduct) {
-    return <div className="max-w-7xl mx-auto p-6 bg-white">Product not found</div>;
+    return (
+      <div className="max-w-7xl mx-auto p-6 bg-white">Product not found</div>
+    );
   }
 
   const nextImage = () => {
@@ -41,7 +46,8 @@ const ProductPage = () => {
     if (currentProduct.images && currentProduct.images.length > 0) {
       setSelectedImage(
         (prev) =>
-          (prev - 1 + currentProduct.images.length) % currentProduct.images.length
+          (prev - 1 + currentProduct.images.length) %
+          currentProduct.images.length
       );
     }
   };
@@ -78,12 +84,14 @@ const ProductPage = () => {
                   : "text-gray-600 hover:text-blue-600"
               }`}
             >
-              {product.name ? product.name.split(" ").slice(0, 2).join(" ") : "Product"}
+              {product.name
+                ? product.name.split(" ").slice(0, 2).join(" ")
+                : "Product"}
             </button>
           ))}
         </div>
       </div>
-      
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* Product Images */}
         <div className="space-y-4">
@@ -160,19 +168,20 @@ const ProductPage = () => {
               <div className="flex items-center space-x-1">
                 {renderStars(currentProduct.rating || 0)}
                 <span className="text-sm text-gray-600 ml-2">
-                  {currentProduct.rating || 0} ({currentProduct.reviews || 0} reviews)
+                  {currentProduct.rating || 0} ({currentProduct.reviews || 0}{" "}
+                  reviews)
                 </span>
               </div>
             </div>
 
             <div className="flex items-center space-x-4">
               <span className="text-3xl font-bold text-gray-900">
-                ${currentProduct.price || 0}
+                Rs.{currentProduct.price || 0}
               </span>
               {currentProduct.originalPrice && (
                 <>
                   <span className="text-xl text-gray-500 line-through">
-                    ${currentProduct.originalPrice}
+                    Rs.{currentProduct.originalPrice}
                   </span>
                   <span className="bg-red-100 text-red-800 text-sm font-medium px-2.5 py-0.5 rounded">
                     {Math.round(
@@ -212,7 +221,9 @@ const ProductPage = () => {
           {/* Colors */}
           {currentProduct.colors && currentProduct.colors.length > 0 && (
             <div>
-              <h3 className="font-medium text-gray-900 mb-3">Available Colors</h3>
+              <h3 className="font-medium text-gray-900 mb-3">
+                Available Colors
+              </h3>
               <ColorDisplay colors={currentProduct.colors} />
             </div>
           )}
@@ -242,7 +253,7 @@ const ProductPage = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className="space-y-4 pt-4 flex action-buttons gap-4">
+          <div className="space-y-4 pt-4 flex action-buttons gap-2">
             <div className="buy-now-button">
               <button className="w-full bg-blue-600 text-white py-4 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2">
                 <Zap size={20} />
@@ -255,6 +266,13 @@ const ProductPage = () => {
                 <span>Add to Cart</span>
               </button>
             </div>
+          </div>
+          {/* Customize button section */}
+          <div className="customize-button-section mb-8">
+            <button className="w-full border-2 border-blue-600 text-blue-600 py-4 rounded-lg font-medium hover:bg-blue-50 transition-colors flex items-center justify-center space-x-2 ">
+              <Scissors size={20} />
+              <span>Customize Your Product</span>
+            </button>
           </div>
 
           {/* Features */}
@@ -284,7 +302,8 @@ const ProductPage = () => {
             Product Description
           </h2>
           <p className="text-gray-700 leading-relaxed">
-            {currentProduct.description || "No description available for this product."}
+            {currentProduct.description ||
+              "No description available for this product."}
           </p>
         </div>
 

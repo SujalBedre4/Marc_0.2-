@@ -22,8 +22,13 @@ const LoginSignupSystem = () => {
 
   // Debounced email validation
   const debouncedEmailValidation = useCallback(
-    debounce(async (email) => {
-      if (!email.trim() || !/\S+@\S+\.\S+/.test(email.trim())) {
+    debounce(async (email, isSignupPage) => {
+      // Skip validation if email is empty or invalid format
+      if (!email.trim()) {
+        return;
+      }
+
+      if (!/\S+@\S+\.\S+/.test(email.trim())) {
         setErrors((prev) => ({
           ...prev,
           email: "Please enter a valid email address.",
@@ -31,15 +36,27 @@ const LoginSignupSystem = () => {
         return;
       }
 
+      // For login, just validate format (already done above)
+      if (!isSignupPage) {
+        setErrors((prev) => {
+          const newErrors = { ...prev };
+          delete newErrors.email;
+          return newErrors;
+        });
+        return;
+      }
+
+      // For signup, check availability via API
       try {
         const response = await axios.post(`${API_BASE_URL}/api/auth/validate`, {
-          email,
+          email: email.trim(),
         });
         // Clear email error if validation succeeds
-        setErrors((prev) => ({
-          ...prev,
-          email: "",
-        }));
+        setErrors((prev) => {
+          const newErrors = { ...prev };
+          delete newErrors.email;
+          return newErrors;
+        });
         console.log("Email validation successful:", response.data);
       } catch (error) {
         setErrors((prev) => ({
@@ -77,42 +94,12 @@ const LoginSignupSystem = () => {
     }
 
     // Trigger debounced email validation
-    if (name === "email") {
-      debouncedEmailValidation(value);
+    if (name === "email" && value.trim()) {
+      const isSignupPage = window.location.pathname === "/signup";
+      
+      debouncedEmailValidation(value, isSignupPage);
     }
   };
-
-  // const validateForm = () => {
-  //   const newErrors = {};
-  //   if (!formData.email.trim()) {
-  //     newErrors.email = "Email is required.";
-  //   } else if (!/\S+@\S+\.\S+/.test(formData.email.trim())) {
-  //     newErrors.email = "Please enter a valid email address.";
-  //   }
-
-  //   if (!formData.password) {
-  //     newErrors.password = "Password is required.";
-  //   } else if (formData.password.length < 6) {
-  //     newErrors.password = "Password must be at least 6 characters.";
-  //   }
-
-  //   if (window.location.pathname === "/signup") {
-  //     if (!formData.firstName.trim()) {
-  //       newErrors.firstName = "Full name is required.";
-  //     } else if (formData.firstName.trim().length < 2) {
-  //       newErrors.firstName = "Full name must be at least 2 characters.";
-  //     }
-
-  //     if (!formData.confirmPassword) {
-  //       newErrors.confirmPassword = "Please confirm your password.";
-  //     } else if (formData.password !== formData.confirmPassword) {
-  //       newErrors.confirmPassword = "Passwords do not match.";
-  //     }
-  //   }
-
-  //   setErrors(newErrors);
-  //   return Object.keys(newErrors).length === 0;
-  // };
 
   const validateForm = () => {
     const newErrors = {};
@@ -147,31 +134,26 @@ const LoginSignupSystem = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  // const resetForm = () => {
-  //   setFormData({
-  //     email: "",
-  //     password: "",
-  //     confirmPassword: "",
-  //     firstName: "",
-  //   });
-  //   setErrors({});
-  //   setSuccessMessage("");
-  // };
-
   const resetForm = () => {
     setFormData({
       email: "",
       password: "",
       confirmPassword: "",
       firstName: "",
-      lastName: "", // Reset lastName
+      lastName: "",
     });
     setErrors({});
     setSuccessMessage("");
+    // Cancel any pending debounced calls
+    debouncedEmailValidation.cancel();
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Cancel any pending email validation
+    debouncedEmailValidation.cancel();
+
     if (!validateForm()) {
       return;
     }
@@ -186,16 +168,43 @@ const LoginSignupSystem = () => {
       .post(`${API_BASE_URL}/api/auth/${endpoint}`, formData)
       .then((response) => {
         console.log(`${endpoint} successful:`, response.data);
+
+        // Save user data and token to localStorage after successful login
+        if (endpoint === "login") {
+          const { token, user } = response.data;
+
+          // Store JWT token
+          localStorage.setItem("token", token);
+
+          // Store user information
+          localStorage.setItem(
+            "user",
+            JSON.stringify({
+              firstName: user.firstName,
+              lastName: user.lastName,
+              email: user.email,
+              id: user.id || user._id,
+            })
+          );
+
+          // Dispatch custom event to notify navbar and other components
+          window.dispatchEvent(new Event("userLogin"));
+
+          // Configure axios to include token in future requests
+          axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+        }
+
         setSuccessMessage(
           endpoint === "signup"
             ? "Signup successful! Redirecting to login..."
-            : "Login successful!"
+            : "Login successful! Redirecting..."
         );
+
         setTimeout(() => {
           setSuccessMessage("");
           navigate(successRedirect);
           resetForm();
-        }, 3000);
+        }, 2000);
       })
       .catch((error) => {
         console.error(
@@ -217,9 +226,33 @@ const LoginSignupSystem = () => {
 
   const handleGoogleLogin = () => {
     setIsLoading(true);
+    // TODO: Implement actual Google OAuth flow
     setTimeout(() => {
+      // Mock Google login - replace with actual implementation
+      const mockUser = {
+        firstName: "Google",
+        lastName: "User",
+        email: "googleuser@gmail.com",
+        id: "google_" + Date.now(),
+      };
+
+      const mockToken = "mock_google_jwt_token";
+
+      // Store data
+      localStorage.setItem("token", mockToken);
+      localStorage.setItem("user", JSON.stringify(mockUser));
+
+      // Dispatch event
+      window.dispatchEvent(new Event("userLogin"));
+
+      // Configure axios
+      axios.defaults.headers.common["Authorization"] = `Bearer ${mockToken}`;
+
       setSuccessMessage("Google login successful!");
-      setTimeout(() => setSuccessMessage(""), 5000);
+      setTimeout(() => {
+        setSuccessMessage("");
+        navigate("/");
+      }, 2000);
       setIsLoading(false);
     }, 1500);
   };
@@ -232,7 +265,6 @@ const LoginSignupSystem = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
-      {/* <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 backdrop-blur-3xl"></div> */}
       <div className="relative z-10">
         {window.location.pathname === "/login" ? (
           <LoginForm
