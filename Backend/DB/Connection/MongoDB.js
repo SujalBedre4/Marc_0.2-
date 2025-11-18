@@ -3,6 +3,7 @@ import { config } from "dotenv";
 
 config();
 
+
 const connectDB = async () => {
   try {
     if (!process.env.MONGODB_URI) {
