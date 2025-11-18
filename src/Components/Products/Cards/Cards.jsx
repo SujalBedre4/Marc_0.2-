@@ -5,7 +5,7 @@ import "./Cards.css";
 import { useDispatch, useSelector } from "react-redux";
 import { listProduct } from "../../../Store/Reducer/Products/ProductAction";
 import Loader from "../../Shared/Loader";
-import Message from "../../Shared/Alert"; 
+import Message from "../../Shared/Alert";
 
 const ProductCard = ({ product }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -165,24 +165,26 @@ const ProductCardGrid = () => {
     );
 
   return (
-    <div className="fullWidth">
-      <div className="main-container">
-        <div className="container-wrapper">
-          {/* Header */}
-          <div className="header-section">
-            <h1 className="main-title">Featured Products</h1>
-            <p className="main-subtitle">Discover our premium collection</p>
-          </div>
-          {/* Grid Container */}
-          <div className="cards-wrapper grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-center px-4">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+    <>
+      <div className="fullWidth">
+        <div className="main-container">
+          <div className="container-wrapper">
+            {/* Header */}
+            <div className="header-section">
+              <h1 className="main-title">Featured Products</h1>
+              <p className="main-subtitle">Discover our premium collection</p>
+            </div>
+            {/* Grid Container */}
+            <div className="cards-wrapper grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-center px-4">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
           </div>
         </div>
       </div>
       <ToastContainer />
-    </div>
+    </>
   );
 };
 

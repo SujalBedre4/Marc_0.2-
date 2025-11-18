@@ -10,29 +10,44 @@ const SearchButton = () => {
   };
 
   return (
-    <div className="search-container">
-      <button
-        onClick={toggleSearch}
-        className="p-2 text-gray-700 hover:text-gray-900 transition-colors"
-      >
-        <Search size={20} />
-      </button>
+    <>
+      <div className="search-container">
+        <button
+          onClick={toggleSearch}
+          className="p-4 text-gray-700 hover:text-gray-900 transition-colors"
+          aria-label="Search"
+        >
+          <Search size={20} />
+        </button>
+      </div>
+
       {isSearchVisible && (
-        <div className={`search-input-container ${isSearchVisible ? 'visible' : ''}`}>
-          <input
-            type="text"
-            placeholder="Search..."
-            className="px-3 py-1 border-none outline-none bg-transparent w-full"
-          />
-          <button
+        <>
+          <div 
+            className="search-backdrop"
             onClick={toggleSearch}
-            className="p-2 text-gray-700 hover:text-gray-900 transition-colors"
-          >
-            <X size={20} />
-          </button>
-        </div>
+          />
+          <div className="search-dropdown">
+            <div className="search-dropdown-content">
+              <Search size={20} className="search-icon" />
+              <input
+                type="text"
+                placeholder="Search products..."
+                className="search-input"
+                autoFocus
+              />
+              <button
+                onClick={toggleSearch}
+                className="search-close-btn"
+                aria-label="Close search"
+              >
+                <X size={20} />
+              </button>
+            </div>
+          </div>
+        </>
       )}
-    </div>
+    </>
   );
 };
 
