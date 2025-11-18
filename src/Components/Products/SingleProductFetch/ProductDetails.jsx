@@ -1,5 +1,6 @@
-import React from "react";
-import Products from "../../../../Backend/DB/Models/Products/ProductData.js";
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Row,
   Col,
@@ -7,40 +8,128 @@ import {
   Button,
   Image,
   ListGroupItem,
+  Carousel,
 } from "react-bootstrap";
+import { getProductDetails } from "../../../Store/Reducer/Products/ProductAction";
+import Loader from "../../Shared/Loader";
+import Message from "../../Shared/Alert";
 
-const ProductDetails = ({ match }) => {
-  const productId = Products.find(
-    (product) => product._id === parseInt(match.params.id)
-  );
+const ProductDetails = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const {
+    loading,
+    product,
+    error,
+  } = useSelector((state) => state.productDetails);
+
+  useEffect(() => {
+    dispatch(getProductDetails(id));
+  }, [dispatch, id]);
+
+  const handleAddToCart = () => {
+    console.log("Added to cart:", product);
+    // Add your cart logic here
+  };
+
+  if (loading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: "400px" }}>
+        <Loader />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container mt-5">
+        <Message variant="danger">{error}</Message>
+        <Button onClick={() => navigate(-1)} className="mt-3">
+          Go Back
+        </Button>
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="container mt-5">
+        <Message variant="info">Product not found</Message>
+        <Button onClick={() => navigate(-1)} className="mt-3">
+          Go Back
+        </Button>
+      </div>
+    );
+  }
+
   return (
-    <div>
+    <div className="container mt-5">
+      <Button onClick={() => navigate(-1)} className="mb-3">
+        ← Back to Products
+      </Button>
+      
       <Row>
         <Col md={6}>
-          <Image
-            src={productId.images[0].src}
-            alt={productId.images[0].alt}
-            fluid
-          />
+          {product.images && product.images.length > 0 ? (
+            <Carousel>
+              {product.images.map((image, index) => (
+                <Carousel.Item key={index}>
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fluid
+                    className="d-block w-100"
+                  />
+                </Carousel.Item>
+              ))}
+            </Carousel>
+          ) : (
+            <Image
+              src="/images/placeholder.png"
+              alt="No image"
+              fluid
+            />
+          )}
         </Col>
-        <Col md={3}>
+        
+        <Col md={6}>
           <ListGroup variant="flush">
             <ListGroupItem>
-              <h4>{productId.name}</h4>
+              <h2>{product.title}</h2>
             </ListGroupItem>
 
             <ListGroupItem>
-              <p>{productId.description}</p>
+              <p>{product.description}</p>
             </ListGroupItem>
+
+            {product.features && product.features.length > 0 && (
+              <ListGroupItem>
+                <h5>Features:</h5>
+                <ul>
+                  {product.features.map((feature, index) => (
+                    <li key={index}>{feature}</li>
+                  ))}
+                </ul>
+              </ListGroupItem>
+            )}
+
             <ListGroupItem>
-              <p>
-                <strong>Price:</strong> ${productId.price}
-              </p>
+              <h4 className="text-primary">{product.price}</h4>
             </ListGroupItem>
-            <Button variant="primary">Add to Cart</Button>
+
+            <ListGroupItem>
+              <Button 
+                variant="primary" 
+                onClick={handleAddToCart}
+                className="w-100"
+              >
+                Add to Cart
+              </Button>
+            </ListGroupItem>
           </ListGroup>
         </Col>
-        <Col></Col>
       </Row>
     </div>
   );

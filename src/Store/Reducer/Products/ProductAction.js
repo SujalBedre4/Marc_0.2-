@@ -25,12 +25,26 @@ export const listProduct = () => async (dispatch) => {
   }
 };
 
-// Add this action to fetch product details
+// Product details action
 export const getProductDetails = (id) => async (dispatch) => {
   try {
     dispatch({ type: "PRODUCT_DETAILS_REQUEST" });
 
-    const response = await fetch(`http://localhost:5001/api/products/${id}`);
+    const response = await fetch(`http://localhost:5001/api/products/products/${id}`);
+    
+   
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+   
+    const contentType = response.headers.get("content-type");
+    if (!contentType || !contentType.includes("application/json")) {
+      const text = await response.text();
+      console.error("Response text:", text);
+      throw new Error("Response is not JSON");
+    }
+
     const data = await response.json();
 
     if (data.success) {
@@ -45,6 +59,7 @@ export const getProductDetails = (id) => async (dispatch) => {
       });
     }
   } catch (error) {
+    console.error("Fetch error:", error);
     dispatch({
       type: "PRODUCT_DETAILS_FAIL",
       payload: error.message,
