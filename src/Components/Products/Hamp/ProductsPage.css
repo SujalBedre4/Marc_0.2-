@@ -1,0 +1,21 @@
+.action-buttons {}
+
+.cart-button {
+    width: 25%;
+}
+
+.buy-now-button {
+    width: 75%;
+    /* margin-right: 5%; */
+}
+
+
+@media (max-width: 502px) {
+    .cart-button {
+        width: 35%;
+    }
+
+    .buy-now-button {
+        width: 65%;
+    }
+}

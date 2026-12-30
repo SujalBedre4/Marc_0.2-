@@ -15,12 +15,21 @@
     transition: transform 0.3s ease;
 }
 
+.nav-justt {
+    background-color: nav(--header-hover-scale);
+}
+
 .nav-just {
-    margin-top: 0.4rem;
+    margin: 0;
+    padding: 0.75rem 0;
     background-color: var(--nav-bg-color);
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
     z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .header:hover {
@@ -45,7 +54,6 @@
     cursor: pointer;
 }
 
-
-.justP:hover{
-    color:var(--nav-text-hover-color);
+.justP:hover {
+    color: var(--nav-text-hover-color);
 }

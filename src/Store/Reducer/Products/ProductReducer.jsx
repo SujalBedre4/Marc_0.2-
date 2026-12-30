@@ -25,7 +25,7 @@ export const productsReducer = (
 };
 
 export const productDetailsReducer = (
-  state = { products: { reviews: [] } },
+  state = { product: { reviews: [] } },
   action
 ) => {
   switch (action.type) {
